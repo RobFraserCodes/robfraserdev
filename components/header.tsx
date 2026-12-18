@@ -100,14 +100,6 @@ export default function Header() {
                     </Link>
                   </li>
                 ))}
-                <li className="py-4 px-2 uppercase">
-                  <Link
-                    href="/login"
-                    className={buttonVariants({ variant: "default" })}
-                  >
-                    Log in
-                  </Link>
-                </li>
               </ul>
             </div>
             </Transition>

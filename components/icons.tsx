@@ -20,7 +20,6 @@ import {
     Settings,
     SunMedium,
     Trash,
-    Twitter,
     User,
     X,
   } from "lucide-react"

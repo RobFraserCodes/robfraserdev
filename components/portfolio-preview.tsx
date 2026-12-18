@@ -1,4 +1,4 @@
-import { allGuides } from "@/.contentlayer/generated"
+import { guides as allGuides } from "#site/content"
 import { compareDesc } from "date-fns"
 import Link from "next/link"
 import Image from "next/image"
@@ -27,7 +27,7 @@ export default function PortfolioPreview() {
       <div className="mt-14 grid gap-6 lg:grid-cols-3">
         {portfolio.map((item) => (
           <article
-            key={item._id}
+            key={item.slug}
             className="group overflow-hidden rounded-2xl border bg-background shadow-sm transition-shadow hover:shadow-lg"
           >
             <div className="relative h-52 w-full overflow-hidden">

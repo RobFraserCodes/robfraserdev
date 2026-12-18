@@ -1,6 +1,6 @@
 import Link from "next/link"
 import Image from "next/image"
-import { allGuides } from "contentlayer/generated"
+import { guides as allGuides } from "#site/content"
 import { compareDesc } from "date-fns"
 import { formatDate } from "@/lib/utils"
 
@@ -23,7 +23,7 @@ export default function PortfolioPage() {
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {guides.map((guide) => (
             <article
-              key={guide._id}
+              key={guide.slug}
               className="py-16 group relative rounded-lg border p-6 shadow-md transition-shadow hover:shadow-lg"
             >
               {guide.featured && (

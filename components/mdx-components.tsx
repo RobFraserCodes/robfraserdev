@@ -1,6 +1,6 @@
 import * as React from "react"
 import Image from "next/image"
-import { useMDXComponent } from "next-contentlayer/hooks"
+import * as runtime from "react/jsx-runtime"
 
 import { cn } from "@/lib/utils"
 import { Callout } from "@/components/callout"
@@ -145,12 +145,19 @@ interface MdxProps {
   code: string
 }
 
-export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code)
+type MDXContent = (props: {
+  components?: Record<string, React.ComponentType<any>>
+}) => React.ReactNode
 
-  return (
-    <div className="mdx">
-      <Component components={components} />
-    </div>
-  )
+// Velite compiles MDX to a function body; evaluate it with the JSX runtime.
+// Server component only: the compiled content is a pure render function, so
+// call it directly instead of creating a component type during render.
+function renderMDX(code: string) {
+  const fn = new Function(code)
+  const content = fn({ ...runtime }).default as MDXContent
+  return content({ components })
+}
+
+export function Mdx({ code }: MdxProps) {
+  return <div className="mdx">{renderMDX(code)}</div>
 }

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { allGuides } from "contentlayer/generated"
+import { guides as allGuides } from "#site/content"
 import Image from "next/image"
 // import { getTableOfContents } from "@/lib/toc"
 import { Icons } from "@/components/icons"
@@ -16,13 +16,13 @@ import { absoluteUrl, cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 interface GuidePageProps {
-  params: {
+  params: Promise<{
     slug: string[]
-  }
+  }>
 }
 
 async function getGuideFromParams(params: GuidePageProps["params"]) {
-  const slug = params?.slug?.join("/")
+  const slug = (await params)?.slug?.join("/")
   const guide = allGuides.find((guide) => guide.slugAsParams === slug)
 
   if (!guide) {
@@ -75,7 +75,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams(): Promise<
-  GuidePageProps["params"][]
+  Awaited<GuidePageProps["params"]>[]
 > {
   return allGuides.map((guide) => ({
     slug: guide.slugAsParams.split("/"),
@@ -96,13 +96,13 @@ export default async function GuidePage({ params }: GuidePageProps) {
         <Image
           src={guide.image}
           alt={guide.title}
-          layout="fill"
-          objectFit="cover"
-          className="rounded-lg"
+          fill
+          sizes="(min-width: 1280px) 1280px, 100vw"
+          className="rounded-lg object-cover"
         />
       </div>
       <div>
-        <Mdx code={guide.body.code} />
+        <Mdx code={guide.body} />
         <hr className="my-4" />
         <div className="flex justify-center py-6 lg:py-10">
           <Link

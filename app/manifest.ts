@@ -1,16 +1,15 @@
 import { MetadataRoute } from 'next'
-import { siteConfig } from './config/site'
-import "./global.css"
+import { siteConfig } from '@/config/site'
  
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: siteConfig.name,
-    short_name: siteConfig.name,
+    short_name: 'Rob Fraser Dev',
     description: siteConfig.description,
     start_url: '/',
     display: 'standalone',
-    background_color: "bg-background",
-    theme_color: 'primary',
+    background_color: "#ffffff",
+    theme_color: '#ffffff',
     icons: [
       {
         src: '/favicon.ico',

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { allPages } from "contentlayer/generated"
+import { pages as allPages } from "#site/content"
 import Image from "next/image"
 // import { getTableOfContents } from "@/lib/toc"
 import { Icons } from "@/components/icons"
@@ -16,13 +16,13 @@ import { absoluteUrl, cn } from "@/lib/utils"
 import { buttonVariants } from "@/components/ui/button"
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string[]
-  }
+  }>
 }
 
 async function getPageFromParams(params: PageProps["params"]) {
-  const slug = params?.slug?.join("/")
+  const slug = (await params)?.slug?.join("/")
   const page = allPages.find((page) => page.slugAsParams === slug)
 
   if (!page) {
@@ -75,7 +75,7 @@ export async function generateMetadata({
 }
 
 export async function generateStaticParams(): Promise<
-  PageProps["params"][]
+  Awaited<PageProps["params"]>[]
 > {
   return allPages.map((page) => ({
     slug: page.slugAsParams.split("/"),
@@ -102,7 +102,7 @@ export default async function pagePage({ params }: PageProps) {
         /> */}
       </div>
       <div>
-        <Mdx code={page.body.code} />
+        <Mdx code={page.body} />
         <hr className="my-4" />
         <div className="flex justify-center py-6 lg:py-10">
           <Link
