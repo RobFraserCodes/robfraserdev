@@ -20,11 +20,7 @@ interface PostPageProps {
 
 async function getPostFromParams(params: PostPageProps["params"]) {
   const slug = (await params)?.slug?.join("/")
-  const post = allPosts.find((post) => post.slugAsParams === slug)
-
-  if (!post) {
-    null
-  }
+  const post = allPosts.find((post) => post.published && post.slugAsParams === slug)
 
   return post
 }
@@ -77,7 +73,7 @@ export async function generateMetadata({
 export async function generateStaticParams(): Promise<
   Awaited<PostPageProps["params"]>[]
 > {
-  return allPosts.map((post) => ({
+  return allPosts.filter((post) => post.published).map((post) => ({
     slug: post.slugAsParams.split("/"),
   }))
 }

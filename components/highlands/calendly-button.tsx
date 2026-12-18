@@ -1,6 +1,7 @@
 "use client"
 
 import { Button } from '@/components/ui/button'
+import { BOOKING_URL } from '@/content/data/offers'
 
 interface CalendlyButtonProps {
   variant?: 'default' | 'outline' | 'ghost' | 'link'
@@ -9,28 +10,8 @@ interface CalendlyButtonProps {
   children: React.ReactNode
 }
 
-// Replace this URL with your Google Calendar appointment scheduling link
-// To get your link: Google Calendar > Settings > Appointments > Create appointment schedule
-// Then copy the "Booking page" URL
-const GOOGLE_CALENDAR_BOOKING_URL = 'https://calendar.app.google/R1jBh1jUaLD1e8Qo6'
+const GOOGLE_CALENDAR_BOOKING_URL = BOOKING_URL
 
-/*
-  SUGGESTED SERVICE DESCRIPTION FOR GOOGLE CALENDAR:
-  
-  Free 15-Minute Website Audit
-  
-  Let's discuss your current website and explore how a modern, mobile-ready site could help your Highland business. 
-  
-  In this quick 15-minute call, I'll:
-  - Review your current online presence
-  - Identify quick wins to improve your site
-  - Explain my £499 fixed-price website package (delivered in 7-10 days)
-  - Answer any questions about getting your business online
-  
-  No obligation — just honest advice and a clear plan if we're a good fit.
-  
-  Based in Inverness, serving Highland businesses across Scotland.
-*/
 
 export function CalendlyButton({
   variant = 'default',
@@ -38,7 +19,7 @@ export function CalendlyButton({
   className = '',
   children
 }: CalendlyButtonProps) {
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleLinkClick = () => {
     // Track with Google Analytics
     if (typeof window !== 'undefined' && (window as any).gtag) {
       (window as any).gtag('event', 'lead', {

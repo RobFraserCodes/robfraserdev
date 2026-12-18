@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import ContactSection from "@/components/cta-contact";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fianais",
+  robots: { index: false, follow: true },
+};
 
 const educationHighlights = [
   "Built around real classroom and teacher workflows",

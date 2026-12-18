@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import Link from 'next/link'
-import { toast, useToast } from "@/components/ui/use-toast"
+import { toast } from "@/components/ui/use-toast"
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Textarea } from './ui/textarea'
@@ -22,19 +22,27 @@ const formSchema = z.object({
     firstName: z.string().min(2),
     lastName: z.string().min(2),
     email: z.string().email(),
-    phone: z.string().min(11).max(11),
+    business: z.string().optional(),
+    phone: z.string().optional(),
     message: z.string().min(10),
 })
 
 type FormValues = z.infer<typeof formSchema>
 
-export default function ContactForm() {
+export default function ContactForm({
+    enquiryType,
+    messageLabel = "Message",
+}: {
+    enquiryType?: string
+    messageLabel?: string
+} = {}) {
     const form = useForm({
         resolver: zodResolver(formSchema),
         defaultValues: {
           firstName: "",
           lastName: "",
           email: "",
+          business: "",
           phone: "",
           message: "",
         },
@@ -46,13 +54,14 @@ export default function ContactForm() {
     async function onSubmit(data: FormValues) {
         setIsSubmitting(true);
         try {
-          await fetch('/api/contact-form', {
+          const response = await fetch('/api/contact-form', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
             },
-            body: JSON.stringify(data),
+            body: JSON.stringify({ ...data, enquiryType }),
           })
+          if (!response.ok) throw new Error(`Request failed: ${response.status}`)
           form.reset()
           setSuccessMessage('Thank you for your message! It has been sent successfully.')
           toast({
@@ -63,6 +72,11 @@ export default function ContactForm() {
         } catch (error) {
           console.error('An unexpected error happened:', error);
           setSuccessMessage('');
+          toast({
+            title: 'Message not sent',
+            description: 'Something went wrong. Please email hi@robfraser.dev instead.',
+            variant: 'destructive',
+          })
           setIsSubmitting(false);
         }
       }
@@ -117,10 +131,24 @@ export default function ContactForm() {
 
             <FormField
               control={form.control}
+              name="business"
+              render={({ field, fieldState: { error } }) => (
+                <FormItem>
+                  <FormLabel>Business name (optional)</FormLabel>
+                  <FormControl>
+                    <Input {...field} />
+                  </FormControl>
+                  {error && <FormMessage>{error.message}</FormMessage>}
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
               name="phone"
               render={({ field, fieldState: { error } }) => (
                 <FormItem>
-                  <FormLabel>Phone</FormLabel>
+                  <FormLabel>Phone (optional)</FormLabel>
                   <FormControl>
                     <Input {...field} />
                   </FormControl>
@@ -136,7 +164,7 @@ export default function ContactForm() {
                 <FormItem
                   className='col-span-2'
                 >
-                  <FormLabel>Message</FormLabel>
+                  <FormLabel>{messageLabel}</FormLabel>
                   <FormControl>
                     <Textarea {...field} className='col-span-2'/>
                   </FormControl>

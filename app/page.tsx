@@ -1,21 +1,23 @@
-import BlogPreview from "@/components/blog-preview";
-import Features from "@/components/features";
-import Hero from "@/components/hero";
-import ContactSection from "@/components/cta-contact";
-import PortfolioPreview from "@/components/portfolio-preview";
-import CVFeature from "@/components/cv-feature";
-import GitHubProjects from "@/components/github-projects";
+import BlogPreview from "@/components/blog-preview"
+import Services from "@/components/features"
+import Hero from "@/components/hero"
+import ContactSection from "@/components/cta-contact"
+import CVFeature from "@/components/cv-feature"
+import Problems from "@/components/problems"
+import Process from "@/components/process"
+import FAQSection from "@/components/faq-section"
 
 export default function Home() {
   return (
     <main>
       <Hero />
+      <Problems />
+      <Services />
+      <Process />
       <CVFeature />
-      <PortfolioPreview />
-      <GitHubProjects />
-      <Features />
+      <FAQSection />
       <BlogPreview />
       <ContactSection />
     </main>
-  );
+  )
 }

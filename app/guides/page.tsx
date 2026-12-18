@@ -5,9 +5,9 @@ import { compareDesc } from "date-fns"
 import { formatDate } from "@/lib/utils"
 
 export const metadata = {
-  title: "Portfolio",
+  title: "Earlier design work",
   description:
-    "My portfolio of guides, tutorials, and articles on web development and design.",
+    "Earlier UX and mobile app design projects by Rob Fraser.",
 }
 
 export default function PortfolioPage() {
@@ -19,6 +19,10 @@ export default function PortfolioPage() {
 
   return (
     <div className="py-32 container max-w-7xl">
+      <h1 className="text-3xl sm:text-4xl">Earlier design work</h1>
+      <p className="mb-12">
+        Personal and early-career UX and mobile app design projects, kept here for reference.
+      </p>
       {guides?.length ? (
         <div className="grid gap-4 md:grid-cols-2 md:gap-6">
           {guides.map((guide) => (

@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 
 export const metadata: Metadata = {
-  title: 'Thank You — Your Audit is Booked | Rob Fraser Dev',
-  description: 'Thanks for booking your free website audit. I\'ll be in touch soon.',
+  title: 'Thank You: Your Call is Booked | Rob Fraser Dev',
+  description: 'Thanks for booking a call. I\'ll be in touch soon.',
   robots: {
     index: false,
     follow: false,
@@ -58,12 +58,12 @@ export default function ThankYouPage() {
               {
                 step: '2',
                 title: 'Prepare for the call',
-                description: 'Think about what you\'d like your website to achieve. No technical knowledge needed!'
+                description: 'Jot down the admin tasks and training headaches that eat most of your week. No technical knowledge needed!'
               },
               {
                 step: '3',
                 title: 'We\'ll discuss your needs',
-                description: 'During our 15-minute call, we\'ll talk about your business goals and I\'ll give you honest advice on the best approach.'
+                description: 'During our call, we\'ll talk about your business goals and I\'ll give you honest advice on the best approach.'
               },
               {
                 step: '4',
@@ -109,10 +109,10 @@ export default function ThankYouPage() {
             Need to get in touch before the call?
           </p>
           <a
-            href="mailto:hello@robfraser.dev"
+            href="mailto:hi@robfraser.dev"
             className="text-primary hover:underline font-medium"
           >
-            Email me at hello@robfraser.dev
+            Email me at hi@robfraser.dev
           </a>
         </div>
       </div>

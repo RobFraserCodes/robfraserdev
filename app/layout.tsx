@@ -20,16 +20,14 @@ export const metadata: Metadata = {
     },
     description: siteConfig.description,
     keywords: [
-      "freelance web developer UK",
-      "custom web applications",
-      "mobile app design",
-      "web development services",
-      "React developer",
-      "Next.js developer",
-      "UI/UX design",
-      "business website development",
-      "e-commerce development",
-      "responsive web design"
+      "staff onboarding portal",
+      "seasonal staff training",
+      "tourism business automation Scotland",
+      "hospitality software Highlands",
+      "AI enquiry handling",
+      "web developer Inverness",
+      "internal tools for small business",
+      "tour operator software",
     ],
     authors: [
       {
@@ -50,7 +48,7 @@ export const metadata: Metadata = {
           url: siteConfig.ogImage,
           width: 1200,
           height: 630,
-          alt: "Rob Fraser Dev - Custom Web & Mobile Development",
+          alt: siteConfig.name,
         },
       ],
     },
@@ -88,8 +86,8 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Rob Fraser",
-    "jobTitle": "Freelance Web Developer & Designer",
-    "description": "UK-based freelance developer specializing in custom web applications and mobile app design",
+    "jobTitle": "Developer: staff onboarding & operations automation",
+    "description": "Inverness-based developer building staff onboarding portals and automation for tourism and hospitality businesses",
     "url": "https://www.robfraser.dev",
     "sameAs": [
       "https://twitter.com/robfrasercodes",
@@ -105,8 +103,8 @@ export default function RootLayout({
     },
     "offers": {
       "@type": "Service",
-      "name": "Custom Web Development",
-      "description": "Custom web applications and mobile app design services",
+      "name": "Staff onboarding portals and operations automation",
+      "description": "Onboarding portals, AI-assisted enquiry handling and internal tools for tourism and hospitality businesses",
       "provider": {
         "@type": "Person",
         "name": "Rob Fraser"

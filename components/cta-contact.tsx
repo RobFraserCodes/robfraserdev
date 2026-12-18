@@ -30,9 +30,10 @@ export default function ContactSection() {
           <rect width="100%" height="100%" strokeWidth={0} fill="url(#83fd4e5a-9d52-42fc-97b6-718e5d7ee527)" />
         </svg>
         <div className="mx-auto max-w-xl lg:max-w-4xl">
-          <h2>Need help with your next digital project?</h2>
+          <h2>Ready for a calmer season?</h2>
           <p>
-            Book a <strong>free consultation</strong> to discuss your goals, scope your project, and get practical next steps for design, development, and launch.
+            Tell me a bit about your business and the workflow that eats most of your time. I&apos;ll reply
+            within one working day with honest next steps, even if that&apos;s &quot;you don&apos;t need me yet&quot;.
           </p>
           <div className="mt-16 flex flex-col gap-16 sm:gap-y-20 lg:flex-row">
             {/* Contact form */}

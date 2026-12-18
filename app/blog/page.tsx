@@ -14,9 +14,9 @@ export default function BlogPage() {
         <div className="bg-background py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
-            <h2>EdTech, Web Development & Growth Insights</h2>
+            <h2>Guides for tourism &amp; hospitality teams</h2>
             <p className="mt-2 text-lg leading-8 text-muted-foreground">
-                Actionable articles on education technology, SEO, product design, and digital growth. Learn from real project delivery and practical implementation strategies.
+                Practical articles on onboarding seasonal staff, handling guest enquiries and automating the admin that slows small teams down.
             </p>
             </div>
             <div className="mx-auto mt-16 grid max-w-2xl auto-rows-fr grid-cols-1 gap-8 sm:mt-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
