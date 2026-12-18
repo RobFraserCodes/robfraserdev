@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { getPostmarkClient } from "@/lib/postmark"
+import { sendEmail } from "@/lib/email"
 
 const schema = z.object({
   firstName: z.string().min(1).max(100),
@@ -41,14 +41,12 @@ export async function POST(request: Request) {
   ]
 
   try {
-    await getPostmarkClient().sendEmail({
-      From: "hi@robfraser.dev",
-      To: "hi@robfraser.dev",
-      ReplyTo: res.email,
-      Subject: res.enquiryType
-        ? `New ${escapeHtml(res.enquiryType)} enquiry`
+    await sendEmail({
+      replyTo: res.email,
+      subject: res.enquiryType
+        ? `New ${res.enquiryType} enquiry`
         : "New Contact Form Submission",
-      HtmlBody: fields
+      html: fields
         .filter(([, v]) => v !== undefined && v !== "")
         .map(([k, v]) => `<p><strong>${k}:</strong> ${escapeHtml(v)}</p>`)
         .join("\n"),
