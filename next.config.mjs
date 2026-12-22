@@ -11,6 +11,16 @@ if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/education", destination: "/about", permanent: true },
+      { source: "/services", destination: "/#solutions", permanent: true },
+      { source: "/highlands", destination: "/#industries", permanent: true },
+      { source: "/contact", destination: "/#review", permanent: true },
+      { source: "/get-started", destination: "/#review", permanent: true },
+      { source: "/privacy-policy", destination: "/privacy", permanent: true },
+    ]
+  },
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },

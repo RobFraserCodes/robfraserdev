@@ -8,14 +8,10 @@ import { navigation } from '@/config/site'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button, buttonVariants } from './ui/button'
-import { cn } from '@/lib/utils'
-import { usePathname } from 'next/navigation'
 import { ThemeSwitch } from './theme-switch-button'
 
 export default function Header() {
   let [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const pathname = usePathname()
-  const textColorClass = pathname === "/education" ? "text-white" : "text-foreground";
 
   return (
     <header className="absolute inset-x-0 top-0 z-50">
@@ -43,9 +39,7 @@ export default function Header() {
           <div className="hidden lg:flex lg:gap-x-12">
             {navigation.map((item) => (
               <Link key={item.title} href={item.href} 
-                className={cn("text-sm font-semibold leading-6", 
-                  textColorClass === "text-white" ? "text-white" : "text-foreground"
-                )}>
+                className="text-sm font-semibold leading-6 text-foreground">
                 {item.title}
               </Link>
             ))}
