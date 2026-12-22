@@ -23,12 +23,12 @@ function getClient() {
 export async function sendEmail({
   subject,
   html,
+  text,
   replyTo,
 }: {
   subject: string
-  html: string
   replyTo?: string
-}) {
+} & ({ html: string; text?: string } | { text: string; html?: string })) {
   const from = process.env.EMAIL_FROM_ADDRESS
   if (!from) throw new Error("EMAIL_FROM_ADDRESS is not configured")
   const to = process.env.CONTACT_TO_ADDRESS || "hi@robfraser.dev"
@@ -41,7 +41,10 @@ export async function sendEmail({
       Content: {
         Simple: {
           Subject: { Data: subject, Charset: "UTF-8" },
-          Body: { Html: { Data: html, Charset: "UTF-8" } },
+          Body: {
+          Html: html === undefined ? undefined : { Data: html, Charset: "UTF-8" },
+          Text: text === undefined ? undefined : { Data: text, Charset: "UTF-8" },
+        },
         },
       },
     })

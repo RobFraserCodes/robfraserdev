@@ -2,9 +2,9 @@ import { SiteConfig, NavItem } from "@/types"
 import { Icons } from "@/components/icons"
 
 export const siteConfig: SiteConfig = {
-  name: "Rob Fraser Dev: Staff Onboarding & Automation for Highland Tourism",
+  name: "Rob Fraser — Digital operations consultancy, Inverness",
   description:
-    "Inverness-based developer building staff onboarding portals, AI-assisted enquiry handling and internal tools for Highland and Scottish tourism and hospitality businesses. Fixed-price audit from £495.",
+    "Practical software and automation that help Highland tourism and hospitality businesses save time, train staff and simplify operations. Free 30-minute business efficiency review.",
   url: "https://www.robfraser.dev",
   ogImage: "https://www.robfraser.dev/og-image.jpg",
   links: {
@@ -14,7 +14,7 @@ export const siteConfig: SiteConfig = {
 }
 
 export const navigation = [
-  { title: "Services", href: "/#services" },
+  { title: "Solutions", href: "/#solutions" },
   { title: "About", href: "/about" },
   { title: "Highlands", href: "/highlands" },
   { title: "Blog", href: "/blog" },
