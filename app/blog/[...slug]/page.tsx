@@ -1,166 +1,34 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { authors as allAuthors, posts as allPosts } from "#site/content"
-import { Mdx } from "@/components/mdx-components"
+import { authors, posts } from "#site/content"
+import { Article } from "@/components/operations/article"
 
-import "@/styles/mdx.css"
-import { Metadata } from "next"
-import Image from "next/image"
-import Link from "next/link"
+type Props = { params: Promise<{ slug: string[] }> }
+const published = posts.filter((post) => post.published)
 
-import { env } from "@/env.mjs"
-import { absoluteUrl, cn, formatDate } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
-import { Icons } from "@/components/icons"
-
-interface PostPageProps {
-  params: Promise<{
-    slug: string[]
-  }>
+async function findPost(params: Props["params"]) {
+  const slug = (await params).slug.join("/")
+  return published.find((post) => post.slugAsParams === slug)
 }
 
-async function getPostFromParams(params: PostPageProps["params"]) {
-  const slug = (await params)?.slug?.join("/")
-  const post = allPosts.find((post) => post.published && post.slugAsParams === slug)
-
-  return post
-}
-
-export async function generateMetadata({
-  params,
-}: PostPageProps): Promise<Metadata> {
-  const post = await getPostFromParams(params)
-
-  if (!post) {
-    return {}
-  }
-
-  const url = env.NEXT_PUBLIC_APP_URL
-
-  const ogUrl = new URL(`${url}/api/og`)
-  ogUrl.searchParams.set("heading", post.title)
-  ogUrl.searchParams.set("type", "Blog Post")
-  ogUrl.searchParams.set("mode", "dark")
-
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const post = await findPost(params)
+  if (!post) return {}
   return {
     title: post.title,
     description: post.description,
-    authors: post.authors.map((author) => ({
-      name: author,
-    })),
-    openGraph: {
-      title: post.title,
-      description: post.description,
-      type: "article",
-      url: absoluteUrl(post.slug),
-      images: [
-        {
-          url: ogUrl.toString(),
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-      images: [ogUrl.toString()],
-    },
+    alternates: { canonical: post.slug },
+    openGraph: { type: "article", title: post.title, description: post.description, url: post.slug, images: [post.image] },
   }
 }
 
-export async function generateStaticParams(): Promise<
-  Awaited<PostPageProps["params"]>[]
-> {
-  return allPosts.filter((post) => post.published).map((post) => ({
-    slug: post.slugAsParams.split("/"),
-  }))
+export function generateStaticParams() {
+  return published.map((post) => ({ slug: post.slugAsParams.split("/") }))
 }
 
-export default async function PostPage({ params }: PostPageProps) {
-  const post = await getPostFromParams(params)
-
-  if (!post) {
-    notFound()
-  }
-
-  const authors = post.authors.map((author) =>
-    allAuthors.find(({ slug }) => slug === `/authors/${author}`)
-  )
-
-  return (
-    <div className="py-24">
-        <article className="container relative max-w-3xl py-24 lg:py-10">
-        <Link
-            href="/blog"
-            className={cn(
-            buttonVariants({ variant: "ghost" }),
-            "absolute left-[-200px] top-14 hidden xl:inline-flex"
-            )}
-        >
-            <Icons.chevronLeft className="mr-2 h-4 w-4" />
-            See all posts
-        </Link>
-        <div>
-            {post.date && (
-            <time
-                dateTime={post.date}
-                className="block text-sm text-muted-foreground"
-            >
-                Published on {formatDate(post.date)}
-            </time>
-            )}
-            <h1 className="mt-2 inline-block font-heading text-4xl leading-tight lg:text-5xl">
-            {post.title}
-            </h1>
-            {authors?.length ? (
-            <div className="mt-4 flex space-x-4">
-                {authors.map((author) =>
-                author ? (
-                    <Link
-                    key={author.slug}
-                    href={`https://twitter.com/${author.twitter}`}
-                    className="flex items-center space-x-2 text-sm"
-                    >
-                    <Image
-                        src={author.avatar}
-                        alt={author.title}
-                        width={42}
-                        height={42}
-                        className="rounded-full bg-white"
-                    />
-                    <div className="flex-1 text-left leading-tight">
-                        <p className="font-medium mt-0">{author.title}</p>
-                        <p className="text-[12px] text-muted-foreground -mt-2">
-                        @{author.twitter}
-                        </p>
-                    </div>
-                    </Link>
-                ) : null
-                )}
-            </div>
-            ) : null}
-        </div>
-        {post.image && (
-            <Image
-            src={post.image}
-            alt={post.title}
-            width={720}
-            height={405}
-            className="my-8 rounded-md border bg-muted transition-colors"
-            priority
-            />
-        )}
-        <Mdx code={post.body} />
-        <hr className="mt-12" />
-        <div className="flex justify-center py-6 lg:py-10">
-            <Link href="/blog" className={cn(buttonVariants({ variant: "ghost" }))}>
-            <Icons.chevronLeft className="mr-2 h-4 w-4" />
-            See all posts
-            </Link>
-        </div>
-        </article>
-    </div>
-  )
+export default async function PostPage({ params }: Props) {
+  const post = await findPost(params)
+  if (!post) notFound()
+  const byline = post.authors.map((name) => authors.find((author) => author.slug === `/authors/${name}`)?.title ?? name).join(", ")
+  return <Article {...post} byline={byline} back={{ href: "/blog", label: "All articles" }} />
 }
